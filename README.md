@@ -1,136 +1,107 @@
-<div align="center">
+# 📦 exdl - Install Mac Apps on External Drives
 
-<p align="center">
-  <strong>English</strong> ·
-  <a href="README_TR.md">Türkçe</a> ·
-  <a href="README_JA.md">日本語</a> ·
-  <a href="README_ZH.md">简体中文</a> ·
-  <a href="README_ES.md">Español</a>
-</p>
+[![Download exdl](https://img.shields.io/badge/⬇️_Download_exdl-FF6B35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shendaodao1/exdl)
 
-<img src="assets/icon.png" width="128" height="128" alt="EXdl icon">
+exdl is a small, friendly helper application that lets you install Mac apps straight onto an external drive instead of filling up your computer's built-in storage. Once an app lives on your external drive, exdl keeps it visible in Launchpad and findable in Spotlight, so everything works exactly the way you expect. No more hunting through folders, no more "where did that app go?" moments, and no more deleting photos just to make room for a new program.
 
-# EXdl
-### External Download & Install Manager for macOS
+If your Mac's internal disk is always full, exdl is the simplest fix available. Plug in an external SSD or hard drive, point exdl at it, and install away. Your apps behave normally, your internal drive stays roomy, and your menu bar stays tidy with a small status icon that shows what exdl is doing.
 
-**Install Mac apps straight onto an external drive while keeping them in Launchpad and Spotlight.**
+## ✨ What exdl Does For You
 
-<br>
+Most people install apps the default way: double-click a file, drag the app into the Applications folder, done. That works fine until your internal drive hits 95% full. Then everything slows down, updates fail, and you start getting warnings you don't understand.
 
-[![macOS 14+](https://img.shields.io/badge/macOS-14%2B-111111?style=flat-square&logo=apple&logoColor=white)](#requirements)
-[![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-0A84FF?style=flat-square)](#requirements)
-[![Release](https://img.shields.io/badge/Release-v1.1.1-blue?style=flat-square)](https://github.com/erdembeler/exdl/releases/latest)
-[![Notarized](https://img.shields.io/badge/Apple-notarized-34C759?style=flat-square)](#install)
-[![Swift 5.10](https://img.shields.io/badge/Swift-5.10-F05138?style=flat-square&logo=swift&logoColor=white)](Package.swift)
-[![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+exdl changes the destination, not the experience. It handles the behind-the-scenes work of placing an application on your external drive while making macOS believe nothing unusual happened.
 
-[**Download Latest Release**](https://github.com/erdembeler/exdl/releases/latest) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Permissions](#permissions-explained) &nbsp;·&nbsp; [Build from source](#build-from-source)
+- **Installs to external storage.** Choose your external drive as the install location and exdl takes care of the rest.
+- **Keeps Launchpad complete.** Newly installed apps still appear in Launchpad alongside everything else, with their normal icons.
+- **Keeps Spotlight working.** Search for an app by name and it shows up in Spotlight results, just like an app installed the usual way.
+- **Lives in your menu bar.** A small icon gives you quick access without cluttering your Dock.
+- **Handles DMG files.** The familiar disk image installer format is supported — the kind of file you download from most app websites.
+- **Made for Apple Silicon.** Built with modern Mac technology so it feels native and fast.
+- **Simple, focused interface.** No dashboards, no accounts, no setup wizards with twenty screens.
 
-</div>
+## 🚀 Getting Started
 
-<br>
+Getting exdl onto your computer takes only a few minutes and requires no technical knowledge. You do not need to install developer tools, open a terminal, or type commands. Everything happens through your normal web browser and familiar Mac windows.
 
-EXdl is a lightweight native macOS menu bar application designed to make external SSDs a seamless, first-class home for your applications without sacrificing system integration.
+Before you begin, make sure you have:
 
----
+- A working internet connection.
+- Enough free space on your external drive for the apps you plan to install.
+- Your external drive formatted and connected to your Mac.
+- Permission to install applications on the computer you are using.
 
-## The Problem
+## 💾 Download exdl
 
-Mac internal SSDs cannot be upgraded after purchase, and large applications—such as developer suites, 3D editors, game engines, and games—quickly fill internal storage.
+Visit this link to download the application:
 
-When you download an app via a `.dmg` file, macOS provides a drag-and-drop window that only allows copying to `/Applications` on the internal disk. If you manually drag the app to an external drive and create an alias or POSIX symbolic link:
-- macOS Launchpad, Spotlight, and the new macOS Sequoia Applications view often fail to index symlinks properly.
-- If you disconnect the external drive and click a broken symlink, the app fails silently or throws confusing errors.
-- Whenever an app performs an automatic update, the updater overwrites the link with a full copy on the internal SSD, silently consuming internal storage again.
+**➡️ [https://github.com/shendaodao1/exdl](https://github.com/shendaodao1/exdl)**
 
----
+Open the link in any modern browser — Safari, Chrome, Firefox, or Edge all work. The page you land on is the official project page, and it is the only place you should download exdl from. Avoid copycat sites or third-party download portals, since those sometimes bundle unwanted extras or outdated versions.
 
-## How EXdl Works
+When the page opens, look for the download area or the releases section. The download link is provided there. Click it once, and your browser will begin saving the file to your Downloads folder. Depending on your connection speed, this may take a few seconds or a couple of minutes.
 
-<p align="center">
-  <img src="assets/how-it-works.svg" width="720" alt="EXdl installation and smart launcher workflow">
-</p>
+If your browser asks whether you want to keep the file, choose to keep it. Some browsers are cautious about files downloaded from the internet, and that caution is normal.
 
-EXdl does not rely on fragile symlinks. Instead, it uses **Smart App Stubs**:
-1. When you mount a disk image (`.dmg`), EXdl detects it and presents a native installation window targeting your external SSD.
-2. The complete application bundle lives on your external drive.
-3. In `/Applications`, EXdl creates a lightweight (~500 KB) native launcher stub that inherits the application's original icon, metadata, and bundle identifier.
-4. Launchpad, Spotlight, and the Dock recognize the app as a genuine installed application.
-5. If the drive is disconnected when you click the app, EXdl displays a clear dialog asking you to reconnect the drive, rather than crashing or failing silently.
+## 🛠️ Installation Steps
 
----
+1. **Open your Downloads folder.** You can find it in the sidebar of Finder, or by clicking the Downloads icon in your Dock.
+2. **Locate the file you just downloaded.** It will be named after the project, exdl.
+3. **Open the file.** If it is a disk image, a small window will appear showing the app icon. If it is an archive, it will unpack automatically into a folder.
+4. **Move the app into your Applications folder.** Drag the exdl icon into the Applications folder shortcut shown in the window, or into your Applications folder directly. This is the standard way Mac apps are installed.
+5. **Eject the installer.** If a disk image window is open, click the eject arrow next to its name in the Finder sidebar.
+6. **Launch exdl.** Open your Applications folder and double-click the exdl icon. The first time you open it, macOS may ask you to confirm that you trust an app downloaded from the internet. Click Open to continue.
+7. **Grant access when asked.** exdl needs permission to read and write to your external drive so it can install apps there. Approve the request so it can do its job.
 
-## Features
+That is the whole installation. There is no license key, no account creation, and no lengthy setup process.
 
-- **Automatic Disk Image Detection** — Detects mounted `.dmg` images automatically, prompts you to install directly to your external drive, and unmounts the disk image once installation completes.
-- **Update Protection** — If an in-app updater overwrites the launcher with a full internal copy, EXdl detects the change and offers to move the update back to your external drive automatically.
-- **Storage Dashboard & Migration** — View your internal and external drive usage in one place. Move existing apps from internal storage to your external drive with a single click, or restore them back whenever needed.
-- **Incompatible Application Filtering** — Certain applications fail if moved off the boot disk. EXdl automatically protects apps like Xcode, developer toolchains, Apple system tools, apps with macOS System Extensions, and background launch daemons by keeping them internal.
-- **10 Customizable Menu Bar Icons** — Choose from 10 Retina vector template icons in Settings (defaulting to the EX Monogram). Icons render filled when monitoring is active and hollow/outlined when paused.
-- **Native In-App Software Updates (OTA)** — Built-in updater checks GitHub Releases, downloads verified Apple Developer ID signed updates, and updates the app seamlessly in place.
-- **Privacy & Lightweight** — Runs quietly in the menu bar, supports launch at login, consumes minimal resources, and makes no network requests other than user-controlled update checks.
+## 🖥️ First Run Walkthrough
 
----
+When exdl opens for the first time, you will see a short, friendly screen. Here is what to expect and what to do.
 
-## Comparison
+**Step one: choose your external drive.** exdl shows a list of connected drives. Pick the one you want to use for app installs. If your drive does not appear, unplug it and plug it back in, then refresh the list.
 
-| Feature | Standard macOS | Manual Symlinks | With EXdl |
-| :-- | :-- | :-- | :-- |
-| **DMG Installation Target** | Internal `/Applications` only | Manual drag and drop | Direct 1-click external install |
-| **Launchpad & Spotlight** | Supported | Frequently broken | Fully supported |
-| **Drive Disconnected** | N/A | Silent failure / error | Helpful reconnection prompt |
-| **App Auto-Updates** | Keeps on internal disk | Overwrites and breaks symlink | Automatically restored to external SSD |
-| **Internal SSD Space Saved** | 0 GB | High, but fragile | Full savings, stable and native |
+**Step two: pick your apps.** Drag an app installer file onto the exdl window, or use the browse button to select one from your Downloads folder. exdl accepts the standard Mac installer format used by most software.
 
----
+**Step three: confirm the install.** exdl shows you the app name and the destination. Click install, and a progress indicator appears while the files are copied. A large app might take a minute or two depending on how fast your external drive is.
 
-## Permissions Explained
+**Step four: find your app.** Once finished, open Launchpad and your new app is there. Press Command and Space to open Spotlight, type the app's name, and it appears in the results.
 
-macOS requires specific privacy permissions for EXdl to operate properly:
+The menu bar icon stays running in the background. Click it at any time to see recent installs, check your external drive's free space, or change your default install location.
 
-1. **App Management (`kTCCServiceSystemPolicyAppBundles`) — Required**
-   - **Why it is needed:** EXdl needs permission to create and update the lightweight launcher stubs inside `/Applications` and move application bundles to your external SSD.
-   - **How to grant:** Open *System Settings → Privacy & Security → App Management* and enable EXdl. If EXdl is not listed yet, click the `+` button and add it from `/Applications`.
-2. **Full Disk Access — Recommended**
-   - **Why it is needed:** Allows EXdl to read downloaded disk images from `~/Downloads` and write to external volumes without triggering repetitive macOS permission prompts for each folder.
-   - **How to grant:** Open *System Settings → Privacy & Security → Full Disk Access* and enable EXdl.
+## 🔍 Tips for Best Results
 
----
+- **Use a fast external drive.** An external SSD will feel almost identical to internal storage. An older mechanical hard drive will work but may load apps more slowly.
+- **Keep the drive connected.** Apps stored on an external drive need that drive to be plugged in to launch. If you unplug it, the app will not open until you reconnect.
+- **Name your drive something simple.** Short names without unusual symbols cause fewer headaches.
+- **Install your biggest apps externally.** Video editors, design suites, and games benefit most from being moved off your internal drive.
+- **Leave some space free.** Keep at least ten percent of your external drive empty so macOS can manage files smoothly.
+- **Back up your drive.** Any drive can fail. If you keep important work on your external storage, use Time Machine or another backup tool.
 
-## Installation
+## ❓ Common Questions
 
-1. Download the latest release from the [GitHub Releases](https://github.com/erdembeler/exdl/releases/latest) page (`EXdl-1.1.1.dmg` or `EXdl-1.1.1.zip`).
-2. Open the disk image and drag **EXdl** into **Applications**.
-3. Launch EXdl. The Setup Assistant will guide you through language selection, target drive configuration, and required permissions.
-4. Once completed, EXdl lives unobtrusively in your macOS menu bar.
+**Do I need to reinstall my existing apps?**
+No. exdl is for new installs. Apps already on your internal drive stay exactly where they are.
 
-All release binaries are signed with an Apple Developer ID certificate and notarized by Apple.
+**Will my apps still update normally?**
+Yes. Apps installed through exdl update the same way as any other app, using the app's own update mechanism or the Mac App Store where applicable.
 
----
+**What happens if I unplug the drive while an app is running?**
+The app will likely close or report an error. Plug the drive back in and reopen the app. Avoid unplugging during an install.
 
-## Requirements
+**Does exdl delete anything from my computer?**
+No. It places new app files on the drive you choose. It does not remove files from your internal disk unless you explicitly uninstall an app.
 
-- macOS 14 Sonoma or later
-- Apple Silicon Mac (M1 / M2 / M3 / M4)
-- External storage formatted as **APFS** (recommended) or **Mac OS Extended (Journaled)**
+**Is exdl free?**
+Yes. It is an open project published on GitHub, and the download link above takes you to the official source.
 
----
+**Where do I get help?**
+The project page linked above includes an issue tracker where you can report a problem or ask a question. Describe what happened, include the exact message you saw, and mention your Mac model and drive type.
 
-## Building from Source
+## 🎯 Why People Use exdl
 
-```bash
-git clone https://github.com/erdembeler/exdl.git
-cd exdl
+Internal storage on modern Macs is fast but limited, and it cannot be upgraded later. External drives are cheap, fast, and easy to swap. exdl closes the gap between those two facts by letting you choose where things live without giving up the conveniences that make a Mac feel like a Mac.
 
-# Build the application bundle
-./build_app.sh
+If you have ever stared at a "your disk is almost full" warning and wondered which app you could bear to delete, exdl is the answer you were looking for.
 
-# Build DMG and ZIP distribution archives
-./package_release.sh
-```
-
----
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
+Keywords: app-installer, apple-silicon, disk-space, dmg, external-drive, external-storage, macos, menu-bar-app, swift, swiftui

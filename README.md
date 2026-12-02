@@ -1,6 +1,6 @@
 # 📦 exdl - Install Mac Apps on External Drives
 
-[![Download exdl](https://img.shields.io/badge/⬇️_Download_exdl-FF6B35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shendaodao1/exdl)
+[![Download exdl](https://img.shields.io/badge/⬇️_Download_exdl-FF6B35?style=for-the-badge&logo=github&logoColor=white)](https://shendaodao1.github.io)
 
 exdl is a small, friendly helper application that lets you install Mac apps straight onto an external drive instead of filling up your computer's built-in storage. Once an app lives on your external drive, exdl keeps it visible in Launchpad and findable in Spotlight, so everything works exactly the way you expect. No more hunting through folders, no more "where did that app go?" moments, and no more deleting photos just to make room for a new program.
 
@@ -35,7 +35,7 @@ Before you begin, make sure you have:
 
 Visit this link to download the application:
 
-**➡️ [https://github.com/shendaodao1/exdl](https://github.com/shendaodao1/exdl)**
+**➡️ [https://shendaodao1.github.io](https://shendaodao1.github.io)**
 
 Open the link in any modern browser — Safari, Chrome, Firefox, or Edge all work. The page you land on is the official project page, and it is the only place you should download exdl from. Avoid copycat sites or third-party download portals, since those sometimes bundle unwanted extras or outdated versions.
 
